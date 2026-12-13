@@ -1,0 +1,187 @@
+
+/* =====================================================
+   QA TESTER HUB
+   ESTILOS GLOBALES E IDENTIDAD VISUAL
+   ===================================================== */
+
+/* 1. VARIABLES GLOBALES */
+:root {
+  /* Identidad principal */
+  --primary: #2563eb;
+  --primary-dark: #1d4ed8;
+  --primary-light: #e8efff;
+
+  /* Colores de texto */
+  --text-primary: #17243a;
+  --text-secondary: #5b6b82;
+  --text-muted: #8492a6;
+
+  /* Fondos y superficies */
+  --background: #edf2f8;
+  --surface: #ffffff;
+  --border: #d9e2ee;
+
+  /* Estados */
+  --success: #16834a;
+  --success-light: #dcfce7;
+  --danger: #dc2626;
+  --danger-light: #fee2e2;
+  --warning: #b7791f;
+  --warning-light: #fff2cc;
+  --info: #2563eb;
+  --info-light: #e0ebff;
+
+  /* Tipografía */
+  --font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+
+  /* Sombras */
+  --shadow-sm: 0 2px 8px rgba(20, 33, 61, 0.06);
+  --shadow-md: 0 8px 22px rgba(20, 33, 61, 0.09);
+  --shadow-lg: 0 14px 35px rgba(20, 33, 61, 0.13);
+
+  font-family: var(--font-family);
+  color: var(--text-primary);
+  background: var(--background);
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* 2. REINICIO DE ESTILOS */
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100%;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--background);
+  font-family: var(--font-family);
+  color: var(--text-primary);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* 3. CONTENEDOR PRINCIPAL */
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* 4. CONFIGURACIÓN DE TEXTOS */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p {
+  margin-top: 0;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--text-primary);
+  font-family: var(--font-family);
+}
+
+a {
+  color: var(--primary);
+  text-decoration: none;
+}
+
+/* 5. FORMULARIOS Y CONTROLES */
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+input,
+textarea,
+select {
+  max-width: 100%;
+}
+
+/* 6. ACCESIBILIDAD */
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+
+/* 7. SELECTOR DE IDIOMA */
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.language-control {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
+}
+
+.language-control select {
+  min-width: 110px;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text-primary);
+  font-size: 13px;
+  cursor: pointer;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.language-control select:focus {
+  border-color: var(--primary);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.10);
+}
+
+/* 8. ADAPTACIÓN A DISPOSITIVOS MÓVILES */
+@media (max-width: 700px) {
+  .topbar-actions {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .language-control {
+    gap: 8px;
+  }
+}
+
+@media (max-width: 600px) {
+  body {
+    font-size: 13px;
+  }
+}
+
+
