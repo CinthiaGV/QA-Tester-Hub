@@ -1,16 +1,45 @@
-# React + Vite
+# QA Tester Hub
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+**Plataforma de gestión y aseguramiento de la calidad del software (QA).**
 
-Currently, two official plugins are available:
+QA Tester Hub es una aplicación web diseñada para organizar y facilitar las actividades de pruebas de software, centralizando la gestión de proyectos, requisitos, casos de prueba, ejecuciones y defectos.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Funcionalidades principales
 
-## React Compiler
+- **Dashboard:** visualización general del estado del proyecto y sus indicadores.
+- **Proyectos:** creación y administración de proyectos.
+- **Requisitos:** registro y seguimiento de requisitos.
+- **Casos de prueba:** diseño y organización de pruebas funcionales.
+- **Ejecuciones:** registro de resultados y observaciones de las pruebas.
+- **Defectos:** documentación y seguimiento de incidencias.
+- **Interfaz bilingüe:** español e inglés.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tecnologías
 
-## Expanding the Oxlint configuration
+- React
+- JavaScript
+- Vite
+- HTML5
+- CSS3
+- Git y GitHub
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## Ejecución local
+
+1. Clonar el repositorio.
+2. Instalar las dependencias:
+
+   `npm install`
+
+3. Iniciar la aplicación:
+
+   `npm run dev`
+
+4. Abrir en el navegador la dirección local que proporciona Vite.
+
+## Objetivo
+
+Facilitar la organización, ejecución y seguimiento de las actividades de aseguramiento de la calidad del software mediante una plataforma centralizada.
+
+---
+
+**Proyecto:** QA Tester Hub
