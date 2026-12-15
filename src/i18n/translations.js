@@ -129,6 +129,7 @@ const translations = {
       selectProject: 'Selecciona un proyecto',
       requirement: 'Requisito asociado',
       selectRequirement: 'Selecciona un requisito',
+      selectRequirementFirst: 'Primero selecciona un requisito.',
       testCaseTitle: 'Título del caso de prueba',
       titlePlaceholder: 'Ej. Validar inicio de sesión con credenciales correctas',
       description: 'Descripción',
@@ -141,6 +142,8 @@ const translations = {
       expectedResultPlaceholder: 'Describe el resultado que debería obtenerse...',
       testType: 'Tipo de prueba',
       functional: 'Funcional',
+      negative: 'Negativo',
+      validation: 'Validación',
       regression: 'Regresión',
       integration: 'Integración',
       usability: 'Usabilidad',
@@ -359,6 +362,7 @@ const translations = {
       selectProject: 'Select a project',
       requirement: 'Associated requirement',
       selectRequirement: 'Select a requirement',
+      selectRequirementFirst: 'Please select a requirement first.',
       testCaseTitle: 'Test case title',
       titlePlaceholder: 'E.g. Validate login with correct credentials',
       description: 'Description',
@@ -371,6 +375,8 @@ const translations = {
       expectedResultPlaceholder: 'Describe the expected outcome...',
       testType: 'Test type',
       functional: 'Functional',
+      negative: 'Negative',
+      validation: 'Validation',
       regression: 'Regression',
       integration: 'Integration',
       usability: 'Usability',
@@ -471,6 +477,3 @@ const translations = {
 // Exportamos las traducciones para utilizarlas
 // desde los diferentes componentes de React.
 export default translations
-
-
-

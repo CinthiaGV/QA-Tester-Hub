@@ -297,6 +297,8 @@ function TestCases({
               onChange={handleChange}
             >
               <option value="functional">{t.functional}</option>
+              <option value="negative">{t.negative}</option>
+              <option value="validation">{t.validation}</option>
               <option value="regression">{t.regression}</option>
               <option value="integration">{t.integration}</option>
               <option value="usability">{t.usability}</option>
@@ -441,3 +443,4 @@ function TestCases({
 
 // Exportamos el componente para conectarlo con App.jsx.
 export default TestCases
+

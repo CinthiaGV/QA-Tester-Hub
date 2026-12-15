@@ -9,32 +9,24 @@ import { useLanguage } from '../../i18n/LanguageContext'
 
 // Componente principal del Dashboard.
 function Dashboard({
-  projects,
-  testCases,
+  projects = [],
+  testCases = [],
   executions = [],
-  defects,
+  defects = [],
   onNavigate,
 }) {
 
   // Obtenemos las traducciones del idioma seleccionado.
   const { translations } = useLanguage()
-
-  // Guardamos las traducciones del Dashboard para utilizarlas fácilmente.
   const t = translations.dashboard
 
-  // Obtenemos la cantidad de proyectos registrados.
+  // Calculamos los indicadores del Dashboard.
   const totalProjects = projects.length
-
-  // Obtenemos la cantidad de casos de prueba registrados.
   const totalTestCases = testCases.length
-
-  // Obtenemos la cantidad de ejecuciones registradas.
   const totalExecutions = executions.length
-
-  // Obtenemos la cantidad de defectos registrados.
   const totalDefects = defects.length
 
-  // Definimos las tarjetas de indicadores del Dashboard.
+  // Definimos las tarjetas de indicadores.
   const metrics = [
     {
       title: t.projects,
@@ -65,7 +57,7 @@ function Dashboard({
   return (
     <section className="dashboard">
 
-      {/* Encabezado principal del Dashboard. */}
+      {/* ENCABEZADO PRINCIPAL */}
       <div className="page-heading">
         <div>
           <p className="page-eyebrow">
@@ -78,23 +70,21 @@ function Dashboard({
         </div>
       </div>
 
-      {/*
-        Recorremos el arreglo metrics para generar las cuatro tarjetas.
-        map() permite crear un elemento visual por cada indicador.
-      */}
+      {/* INDICADORES GENERALES */}
       <div className="metrics-grid">
 
         {metrics.map((metric) => (
-          <article className="metric-card" key={metric.title}>
+          <article
+            className="metric-card"
+            key={metric.title}
+          >
 
-            {/* Icono del indicador. */}
             <div className="metric-card-top">
               <span className="metric-icon">
                 {metric.icon}
               </span>
             </div>
 
-            {/* Valor, nombre y descripción del indicador. */}
             <h2>{metric.value}</h2>
             <h3>{metric.title}</h3>
             <p>{metric.description}</p>
@@ -104,7 +94,7 @@ function Dashboard({
 
       </div>
 
-      {/* Sección de acceso rápido a los proyectos. */}
+      {/* ACCESO RÁPIDO A LA GESTIÓN DE PROYECTOS */}
       <section className="dashboard-section">
 
         <div className="section-heading">
@@ -114,31 +104,64 @@ function Dashboard({
           </div>
         </div>
 
-        {/* Tarjeta de bienvenida y acceso al módulo de proyectos. */}
-        <div className="welcome-card">
+        {/* MOSTRAMOS CONTENIDO SEGÚN LOS PROYECTOS REGISTRADOS */}
+        {totalProjects === 0 ? (
 
-          <div>
-            <span className="welcome-label">
-              {t.projectManagement}
-            </span>
+          // Estado cuando todavía no existen proyectos.
+          <div className="welcome-card">
 
-            <h2>{t.everythingStarts}</h2>
+            <div>
+              <span className="welcome-label">
+                {t.projectManagement}
+              </span>
 
-            <p>{t.projectDescription}</p>
+              <h2>{t.everythingStarts}</h2>
+
+              <p>{t.projectDescription}</p>
+            </div>
+
+            <button
+              className="primary-button"
+              onClick={() => onNavigate('projects')}
+            >
+              {t.goToProjects} →
+            </button>
+
           </div>
 
-          {/*
-            Al hacer clic, llamamos a onNavigate.
-            Esto le indica al componente principal que muestre Proyectos.
-          */}
-          <button
-            className="primary-button"
-            onClick={() => onNavigate('projects')}
-          >
-            {t.goToProjects} →
-          </button>
+        ) : (
 
-        </div>
+          // Estado cuando ya existen proyectos.
+          <div className="welcome-card">
+
+            <div>
+              <span className="welcome-label">
+                {t.projectManagement}
+              </span>
+
+              <h2>
+                {projects.length === 1
+                  ? 'Tu proyecto está listo para trabajar'
+                  : 'Tus proyectos están listos para trabajar'}
+              </h2>
+
+              <p>
+                {projects.length === 1
+                  ? `Actualmente tienes registrado: ${projects[0].name}.`
+                  : `Actualmente tienes ${totalProjects} proyectos registrados.`}
+              </p>
+            </div>
+
+            <button
+              className="primary-button"
+              onClick={() => onNavigate('projects')}
+            >
+              {t.goToProjects} →
+            </button>
+
+          </div>
+
+        )}
 
       </section>
 
@@ -146,8 +169,5 @@ function Dashboard({
   )
 }
 
-// Exportamos el componente para utilizarlo desde App.jsx.
+// Exportamos el componente.
 export default Dashboard
-
-
-

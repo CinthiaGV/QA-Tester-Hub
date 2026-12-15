@@ -113,10 +113,13 @@ function Sidebar({ activeSection, onNavigate }) {
           {t.tools}
         </p>
 
+        {/* Acceso al Generador IA. */}
         <button
-          className="menu-item"
-          disabled
-          title={translations.projects.moduleInDevelopment}
+          className={`menu-item ${
+            activeSection === 'aiGenerator' ? 'active' : ''
+          }`}
+          onClick={() => onNavigate('aiGenerator')}
+          title={t.aiGenerator}
         >
           <span className="menu-icon">✧</span>
           <span>{t.aiGenerator}</span>
@@ -136,6 +139,7 @@ function Sidebar({ activeSection, onNavigate }) {
 
 // Exportamos el componente para utilizarlo en App.jsx.
 export default Sidebar
+
 
 
 
